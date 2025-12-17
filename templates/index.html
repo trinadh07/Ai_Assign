@@ -1,0 +1,67 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Gamified Python ITS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">✨ Python ITS</div>
+      <div class="avatar-card">
+        <div class="avatar">🧑‍💻</div>
+        <div class="player-info">
+          <div id="playerName">Guest</div>
+          <div class="xp-bar">
+            <div id="xpFill" class="xp-fill" style="width:0%"></div>
+          </div>
+          <div id="xpText">XP: 0</div>
+          <div id="badges" class="badges"></div>
+        </div>
+      </div>
+
+      <div class="concepts">
+        <h3>Concepts</h3>
+        <div id="conceptList" class="concept-list"></div>
+      </div>
+
+      <div class="recommend">
+        <h4>Recommendations</h4>
+        <div id="recs">Loading...</div>
+        <button id="refreshRec">Refresh</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="main-header">
+        <input id="studentId" placeholder="Enter student id (e.g., student1)" />
+        <button id="setStudent">Set</button>
+      </header>
+
+      <section class="graph-section">
+        <h2>Skill Tree</h2>
+        <div id="ontologyGraph" class="graph"></div>
+      </section>
+
+      <section class="panel">
+        <div id="conceptDetails" class="card">
+          <h3>Click a concept to see details</h3>
+          <div id="conceptDesc"></div>
+          <div id="exercisesList" class="ex-list"></div>
+        </div>
+
+        <div id="quizPanel" class="card">
+          <h3>Quiz</h3>
+          <div id="quizArea">Select an exercise to begin.</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

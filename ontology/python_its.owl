@@ -1,0 +1,909 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/pythonITS.owl"
+         xmlns="http://example.org/pythonITS.owl#"
+         xmlns:swrl="http://www.w3.org/2003/11/swrl#">
+
+<owl:Ontology rdf:about="http://example.org/pythonITS.owl"/>
+
+<owl:ObjectProperty rdf:about="#hasConcept">
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="#Concept"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasQuestion">
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="#Question"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasSolution">
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="#Solution"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasHint">
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="#Hint"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasErrorPattern">
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="#ErrorPattern"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#correctedBy">
+  <rdfs:domain rdf:resource="#ErrorPattern"/>
+  <rdfs:range rdf:resource="#Hint"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#requiresSkill">
+  <rdfs:domain rdf:resource="#Exercise"/>
+  <rdfs:range rdf:resource="#SkillLevel"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#prerequisiteOf">
+  <rdfs:domain rdf:resource="#Concept"/>
+  <rdfs:range rdf:resource="#Concept"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#madeError">
+  <rdfs:domain rdf:resource="#StudentProfile"/>
+  <rdfs:range rdf:resource="#ErrorPattern"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasMisconception">
+  <rdfs:domain rdf:resource="#StudentProfile"/>
+  <rdfs:range rdf:resource="#Misconception"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#recommendedExercise">
+  <rdfs:domain rdf:resource="#StudentProfile"/>
+  <rdfs:range rdf:resource="#Exercise"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#questionText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#solutionText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Solution"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hintText">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Hint"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#errorSignature">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#ErrorPattern"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#studentLevelScore">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#StudentProfile"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Topic">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Concept">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Exercise">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Question">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Solution">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Hint">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ErrorPattern">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#StudentProfile">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#SkillLevel">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LearningObjective">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Misconception">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#BeginnerSkill">
+  <rdfs:subClassOf rdf:resource="#SkillLevel"/>
+</owl:Class>
+
+<owl:Class rdf:about="#IntermediateSkill">
+  <rdfs:subClassOf rdf:resource="#SkillLevel"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AdvancedSkill">
+  <rdfs:subClassOf rdf:resource="#SkillLevel"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#PythonBasics">
+  <rdf:type rdf:resource="#Topic"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#VariableAssignment">
+  <rdf:type rdf:resource="#Concept"/>
+  <prerequisiteOf rdf:resource="#DataTypes"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DataTypes">
+  <rdf:type rdf:resource="#Concept"/>
+  <prerequisiteOf rdf:resource="#Operators"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Operators">
+  <rdf:type rdf:resource="#Concept"/>
+  <prerequisiteOf rdf:resource="#ControlFlow"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#ControlFlow">
+  <rdf:type rdf:resource="#Concept"/>
+  <prerequisiteOf rdf:resource="#Loops"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Loops">
+  <rdf:type rdf:resource="#Concept"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Functions">
+  <rdf:type rdf:resource="#Concept"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Lists">
+  <rdf:type rdf:resource="#Concept"/>
+  <prerequisiteOf rdf:resource="#Functions"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Dictionaries">
+  <rdf:type rdf:resource="#Concept"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_1">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasConcept rdf:resource="#VariableAssignment"/>
+  <requiresSkill rdf:resource="#beginnerskill1"/>
+  <hasQuestion rdf:resource="#EX_VARS_1_Q1"/>
+  <hasQuestion rdf:resource="#EX_VARS_1_Q2"/>
+  <hasQuestion rdf:resource="#EX_VARS_1_Q3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#beginnerskill1">
+  <rdf:type rdf:resource="#BeginnerSkill"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_1_Q1">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_VARS_1_S1"/>
+  <hasHint rdf:resource="#EX_VARS_1_H1"/>
+  <hasErrorPattern rdf:resource="#EX_VARS_1_EP1"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Assign integer 5 to variable x.</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_1_S1">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x = 5</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_1_H1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use = to assign.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_1_EP1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <correctedBy rdf:resource="#EX_VARS_1_H1"/>
+  <errorSignature rdf:datatype="http://www.w3.org/2001/XMLSchema#string">x == 5</errorSignature>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_1_Q2">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_VARS_1_S2"/>
+  <hasHint rdf:resource="#EX_VARS_1_H2"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Swap values of a and b without a third variable (conceptual).</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_1_S2">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">a, b = b, a</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_1_H2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Tuple unpacking helps.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_1_Q3">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_VARS_1_S3"/>
+  <hasHint rdf:resource="#EX_VARS_1_H3"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What is value of x after 'x = 2; x = x + 3'?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_1_S3">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">5</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_1_H3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Add then assign.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_2">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasConcept rdf:resource="#VariableAssignment"/>
+  <requiresSkill rdf:resource="#beginnerskill2"/>
+  <hasQuestion rdf:resource="#EX_VARS_2_Q1"/>
+  <hasQuestion rdf:resource="#EX_VARS_2_Q2"/>
+  <hasQuestion rdf:resource="#EX_VARS_2_Q3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#beginnerskill2">
+  <rdf:type rdf:resource="#BeginnerSkill"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_2_Q1">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_VARS_2_S1"/>
+  <hasHint rdf:resource="#EX_VARS_2_H1"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Assign string 'hello' to s.</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_2_S1">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">s = 'hello'</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_2_H1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use quotes around text.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_2_Q2">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_VARS_2_S2"/>
+  <hasHint rdf:resource="#EX_VARS_2_H2"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What is the type of 10?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_2_S2">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">int</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_2_H2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Whole numbers are ints.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_2_Q3">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_VARS_2_S3"/>
+  <hasHint rdf:resource="#EX_VARS_2_H3"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Assign True to flag variable.</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_2_S3">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">flag = True</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_VARS_2_H3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Boolean value.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DATATYPES_1">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasConcept rdf:resource="#DataTypes"/>
+  <requiresSkill rdf:resource="#beginnerskill3"/>
+  <hasQuestion rdf:resource="#EX_DATATYPES_1_Q1"/>
+  <hasQuestion rdf:resource="#EX_DATATYPES_1_Q2"/>
+  <hasQuestion rdf:resource="#EX_DATATYPES_1_Q3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#beginnerskill3">
+  <rdf:type rdf:resource="#BeginnerSkill"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DATATYPES_1_Q1">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_DATATYPES_1_S1"/>
+  <hasHint rdf:resource="#EX_DATATYPES_1_H1"/>
+  <hasErrorPattern rdf:resource="#EX_DATATYPES_1_EP1"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What type is 3.14 in Python?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DATATYPES_1_S1">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">float</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DATATYPES_1_H1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Has decimal point.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DATATYPES_1_EP1">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <correctedBy rdf:resource="#EX_DATATYPES_1_H1"/>
+  <errorSignature rdf:datatype="http://www.w3.org/2001/XMLSchema#string">int</errorSignature>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DATATYPES_1_Q2">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_DATATYPES_1_S2"/>
+  <hasHint rdf:resource="#EX_DATATYPES_1_H2"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Convert '123' to an integer.</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DATATYPES_1_S2">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">int('123')</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DATATYPES_1_H2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use int().</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DATATYPES_1_Q3">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_DATATYPES_1_S3"/>
+  <hasHint rdf:resource="#EX_DATATYPES_1_H3"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Is True a bool or int?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DATATYPES_1_S3">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">bool</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DATATYPES_1_H3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">True is a boolean.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_OPER_1">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasConcept rdf:resource="#Operators"/>
+  <requiresSkill rdf:resource="#beginnerskill4"/>
+  <hasQuestion rdf:resource="#EX_OPER_1_Q1"/>
+  <hasQuestion rdf:resource="#EX_OPER_1_Q2"/>
+  <hasQuestion rdf:resource="#EX_OPER_1_Q3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#beginnerskill4">
+  <rdf:type rdf:resource="#BeginnerSkill"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_OPER_1_Q1">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_OPER_1_S1"/>
+  <hasHint rdf:resource="#EX_OPER_1_H1"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What is 3 &gt; 2?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_OPER_1_S1">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">True</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_OPER_1_H1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">3 is greater than 2.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_OPER_1_Q2">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_OPER_1_S2"/>
+  <hasHint rdf:resource="#EX_OPER_1_H2"/>
+  <hasErrorPattern rdf:resource="#EX_OPER_1_EP2"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Difference between == and =?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_OPER_1_S2">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">== compares, = assigns</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_OPER_1_H2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Assignment vs comparison</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_OPER_1_EP2">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <correctedBy rdf:resource="#EX_OPER_1_H2"/>
+  <errorSignature rdf:datatype="http://www.w3.org/2001/XMLSchema#string">= vs ==</errorSignature>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_OPER_1_Q3">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_OPER_1_S3"/>
+  <hasHint rdf:resource="#EX_OPER_1_H3"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What is the boolean of 0?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_OPER_1_S3">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">False</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_OPER_1_H3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Zero is False.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_CONTROL_1">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasConcept rdf:resource="#ControlFlow"/>
+  <requiresSkill rdf:resource="#beginnerskill5"/>
+  <hasQuestion rdf:resource="#EX_CONTROL_1_Q1"/>
+  <hasQuestion rdf:resource="#EX_CONTROL_1_Q2"/>
+  <hasQuestion rdf:resource="#EX_CONTROL_1_Q3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#beginnerskill5">
+  <rdf:type rdf:resource="#BeginnerSkill"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_CONTROL_1_Q1">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_CONTROL_1_S1"/>
+  <hasHint rdf:resource="#EX_CONTROL_1_H1"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Write an if statement to check x &gt; 0.</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_CONTROL_1_S1">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">if x &gt; 0:
+    pass</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_CONTROL_1_H1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use if and colon.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_CONTROL_1_Q2">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_CONTROL_1_S2"/>
+  <hasHint rdf:resource="#EX_CONTROL_1_H2"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What branch runs when condition is false?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_CONTROL_1_S2">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">else</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_CONTROL_1_H2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Else is the fallback.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_CONTROL_1_Q3">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_CONTROL_1_S3"/>
+  <hasHint rdf:resource="#EX_CONTROL_1_H3"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Why indentation matters in Python?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_CONTROL_1_S3">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">It defines code blocks</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_CONTROL_1_H3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Python uses indentation for blocks.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LOOPS_1">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasConcept rdf:resource="#Loops"/>
+  <requiresSkill rdf:resource="#intermediateskill1"/>
+  <hasQuestion rdf:resource="#EX_LOOPS_1_Q1"/>
+  <hasQuestion rdf:resource="#EX_LOOPS_1_Q2"/>
+  <hasQuestion rdf:resource="#EX_LOOPS_1_Q3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#intermediateskill1">
+  <rdf:type rdf:resource="#IntermediateSkill"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LOOPS_1_Q1">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_LOOPS_1_S1"/>
+  <hasHint rdf:resource="#EX_LOOPS_1_H1"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Iterate over list [1,2,3] and print items.</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LOOPS_1_S1">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">for i in [1,2,3]:
+    print(i)</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LOOPS_1_H1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use for-loop.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LOOPS_1_Q2">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_LOOPS_1_S2"/>
+  <hasHint rdf:resource="#EX_LOOPS_1_H2"/>
+  <hasErrorPattern rdf:resource="#EX_LOOPS_1_EP2"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">When can a loop be infinite?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LOOPS_1_S2">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">when condition never becomes false</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LOOPS_1_H2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ensure exit condition.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LOOPS_1_EP2">
+  <rdf:type rdf:resource="#ErrorPattern"/>
+  <correctedBy rdf:resource="#EX_LOOPS_1_H2"/>
+  <errorSignature rdf:datatype="http://www.w3.org/2001/XMLSchema#string">while True:</errorSignature>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LOOPS_1_Q3">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_LOOPS_1_S3"/>
+  <hasHint rdf:resource="#EX_LOOPS_1_H3"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">How to loop with index?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LOOPS_1_S3">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">for i, v in enumerate(lst):</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LOOPS_1_H3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use enumerate().</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_FUNCS_1">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasConcept rdf:resource="#Functions"/>
+  <requiresSkill rdf:resource="#intermediateskill2"/>
+  <hasQuestion rdf:resource="#EX_FUNCS_1_Q1"/>
+  <hasQuestion rdf:resource="#EX_FUNCS_1_Q2"/>
+  <hasQuestion rdf:resource="#EX_FUNCS_1_Q3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#intermediateskill2">
+  <rdf:type rdf:resource="#IntermediateSkill"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_FUNCS_1_Q1">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_FUNCS_1_S1"/>
+  <hasHint rdf:resource="#EX_FUNCS_1_H1"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Define function add(a,b) returning sum.</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_FUNCS_1_S1">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">def add(a,b):
+    return a+b</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_FUNCS_1_H1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use def and return.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_FUNCS_1_Q2">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_FUNCS_1_S2"/>
+  <hasHint rdf:resource="#EX_FUNCS_1_H2"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">What does a function without return return?</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_FUNCS_1_S2">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">None</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_FUNCS_1_H2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Default return is None.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_FUNCS_1_Q3">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_FUNCS_1_S3"/>
+  <hasHint rdf:resource="#EX_FUNCS_1_H3"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Call function f with argument 2.</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_FUNCS_1_S3">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">f(2)</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_FUNCS_1_H3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use parentheses.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LISTS_1">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasConcept rdf:resource="#Lists"/>
+  <requiresSkill rdf:resource="#beginnerskill6"/>
+  <hasQuestion rdf:resource="#EX_LISTS_1_Q1"/>
+  <hasQuestion rdf:resource="#EX_LISTS_1_Q2"/>
+  <hasQuestion rdf:resource="#EX_LISTS_1_Q3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#beginnerskill6">
+  <rdf:type rdf:resource="#BeginnerSkill"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LISTS_1_Q1">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_LISTS_1_S1"/>
+  <hasHint rdf:resource="#EX_LISTS_1_H1"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Create a list of 3 numbers.</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LISTS_1_S1">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[1, 2, 3]</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LISTS_1_H1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use square brackets.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LISTS_1_Q2">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_LISTS_1_S2"/>
+  <hasHint rdf:resource="#EX_LISTS_1_H2"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Append 4 to list lst.</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LISTS_1_S2">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lst.append(4)</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LISTS_1_H2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use append().</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LISTS_1_Q3">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_LISTS_1_S3"/>
+  <hasHint rdf:resource="#EX_LISTS_1_H3"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Access first element of lst.</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LISTS_1_S3">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">lst[0]</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_LISTS_1_H3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Indexing starts at 0.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DICTS_1">
+  <rdf:type rdf:resource="#Exercise"/>
+  <hasConcept rdf:resource="#Dictionaries"/>
+  <requiresSkill rdf:resource="#intermediateskill3"/>
+  <hasQuestion rdf:resource="#EX_DICTS_1_Q1"/>
+  <hasQuestion rdf:resource="#EX_DICTS_1_Q2"/>
+  <hasQuestion rdf:resource="#EX_DICTS_1_Q3"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#intermediateskill3">
+  <rdf:type rdf:resource="#IntermediateSkill"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DICTS_1_Q1">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_DICTS_1_S1"/>
+  <hasHint rdf:resource="#EX_DICTS_1_H1"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Create dict with key 'a' = 1.</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DICTS_1_S1">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">{'a': 1}</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DICTS_1_H1">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use curly braces.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DICTS_1_Q2">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_DICTS_1_S2"/>
+  <hasHint rdf:resource="#EX_DICTS_1_H2"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Access value for key 'a'.</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DICTS_1_S2">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d['a']</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DICTS_1_H2">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Use bracket with key.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DICTS_1_Q3">
+  <rdf:type rdf:resource="#Question"/>
+  <hasSolution rdf:resource="#EX_DICTS_1_S3"/>
+  <hasHint rdf:resource="#EX_DICTS_1_H3"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Add key 'b' with value 2.</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DICTS_1_S3">
+  <rdf:type rdf:resource="#Solution"/>
+  <solutionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">d['b'] = 2</solutionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EX_DICTS_1_H3">
+  <rdf:type rdf:resource="#Hint"/>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Assign to key.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Misconception_AssignmentError">
+  <rdf:type rdf:resource="#Misconception"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Student1">
+  <rdf:type rdf:resource="#StudentProfile"/>
+  <studentLevelScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</studentLevelScore>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Student2">
+  <rdf:type rdf:resource="#StudentProfile"/>
+  <studentLevelScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</studentLevelScore>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Student3">
+  <rdf:type rdf:resource="#StudentProfile"/>
+  <studentLevelScore rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</studentLevelScore>
+</owl:NamedIndividual>
+
+<swrl:Variable rdf:about="urn:swrl#s"/>
+
+<swrl:Variable rdf:about="urn:swrl#ep"/>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#StudentProfile"/>
+          <swrl:argument1 rdf:resource="urn:swrl#s"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#madeError"/>
+              <swrl:argument1 rdf:resource="urn:swrl#s"/>
+              <swrl:argument2 rdf:resource="#EX_VARS_1_EP1"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#hasMisconception"/>
+          <swrl:argument1 rdf:resource="urn:swrl#s"/>
+          <swrl:argument2 rdf:resource="#Misconception_AssignmentError"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+<swrl:Imp>
+  <swrl:body>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:ClassAtom>
+          <swrl:classPredicate rdf:resource="#StudentProfile"/>
+          <swrl:argument1 rdf:resource="urn:swrl#s"/>
+        </swrl:ClassAtom>
+      </rdf:first>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first>
+            <swrl:IndividualPropertyAtom>
+              <swrl:propertyPredicate rdf:resource="#madeError"/>
+              <swrl:argument1 rdf:resource="urn:swrl#s"/>
+              <swrl:argument2 rdf:resource="urn:swrl#ep"/>
+            </swrl:IndividualPropertyAtom>
+          </rdf:first>
+          <rdf:rest>
+            <rdf:Description>
+              <rdf:first>
+                <swrl:ClassAtom>
+                  <swrl:classPredicate rdf:resource="#ErrorPattern"/>
+                  <swrl:argument1 rdf:resource="urn:swrl#ep"/>
+                </swrl:ClassAtom>
+              </rdf:first>
+              <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+          </rdf:rest>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </swrl:body>
+  <swrl:head>
+    <rdf:Description>
+      <rdf:first>
+        <swrl:IndividualPropertyAtom>
+          <swrl:propertyPredicate rdf:resource="#hasMisconception"/>
+          <swrl:argument1 rdf:resource="urn:swrl#s"/>
+          <swrl:argument2 rdf:resource="#Misconception_AssignmentError"/>
+        </swrl:IndividualPropertyAtom>
+      </rdf:first>
+      <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+    </rdf:Description>
+  </swrl:head>
+</swrl:Imp>
+
+
+</rdf:RDF>
